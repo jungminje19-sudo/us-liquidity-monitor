@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Generated local data, including licensed series
+/output/
+/public/
+/archive/

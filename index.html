@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미국 유동성 모니터</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101922;color:#eff6f9}
+body{margin:0}main{max-width:1100px;margin:auto;padding:clamp(18px,5vw,56px)}
+h1{font-size:clamp(1.8rem,5vw,3rem);margin:0 0 12px}h2{margin:0;font-size:1rem}
+p{line-height:1.55}a{color:#82e0db}nav{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0}
+#summary{background:#203743;border-inline-start:4px solid #82e0db;padding:16px;border-radius:6px}
+#summary[data-alert="true"]{border-color:#ffad79}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}
+article{background:#182633;border:1px solid #304351;border-radius:12px;padding:18px;min-width:0}
+.number{font-size:1.65rem;font-weight:750;margin:8px 0;font-variant-numeric:tabular-nums}
+.meta,footer{color:#bacbd6;font-size:.9rem}canvas{width:100%;height:58px;margin:13px 0 0}
+dl{margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:5px;font-size:.88rem}
+dd{margin:0;font-variant-numeric:tabular-nums}footer{margin-top:28px}
+</style>
+</head>
+<body><main>
+<h1>미국 유동성 모니터</h1>
+<p id="summary" role="status">최신 데이터를 읽는 중입니다.</p>
+<nav aria-label="자료 다운로드"><a href="report.md">한국어 일일 보고서</a><a href="latest.json">요약 JSON</a><a href="history.csv">시계열 CSV</a></nav>
+<div id="cards"></div>
+<footer>관측일은 미국 기준입니다. 지급준비금과 TGA는 주간 평균이며, 그래프는 최근 1년의 관측치를 시간순으로 표시합니다. VIX 출처는 Cboe Global Markets입니다.</footer>
+</main>
+<script>
+const element = (name, value, cls) => {
+  const node = document.createElement(name);
+  if (value != null) node.textContent = value;
+  if (cls) node.className = cls;
+  return node;
+};
+const format = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 3});
+function chart(values, name) {
+  const canvas = element('canvas');
+  canvas.width = 600; canvas.height = 116;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', name + ' 최근 1년 추세');
+  const ctx = canvas.getContext('2d');
+  const data = values.map(row => row.value);
+  const low = Math.min(...data), high = Math.max(...data);
+  const start = values[0].time, end = values.at(-1).time;
+  ctx.strokeStyle = '#82e0db'; ctx.lineWidth = 3; ctx.beginPath();
+  values.forEach(({time, value}, i) => {
+    const x = 4 + (time - start) / (end - start) * 592;
+    const y = high === low ? 58 : 111 - (value - low) / (high - low) * 106;
+    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+  return canvas;
+}
+async function get(path) {
+  const response = await fetch(path, {cache: 'no-cache'});
+  if (!response.ok) throw new Error(response.status);
+  return response;
+}
+async function render() {
+  const summary = document.querySelector('#summary');
+  const data = await (await get('latest.json')).json();
+  summary.textContent = `종합 위험도 ${data.risk ?? '판정 보류'} · 검증 ${data.verified}/8 · ${data.updated_kst.slice(0, 16).replace('T', ' ')} KST`;
+  summary.dataset.alert = data.verified !== 8 || ['주의', '경계', '심각'].includes(data.risk);
+  const history = new Map();
+  try {
+    const csv = await (await get('history.csv')).text();
+    for (const row of csv.trim().split(/\r?\n/).slice(1)) {
+      const [id, date, value] = row.split(',');
+      if (!history.has(id)) history.set(id, []);
+      history.get(id).push({time: Date.parse(date), value: Number(value)});
+    }
+  } catch {
+    summary.textContent += ' · 시계열 파일 조회 실패';
+  }
+  const cards = document.querySelector('#cards');
+  for (const item of data.indicators) {
+    const card = element('article');
+    card.append(element('h2', item.name));
+    const series = history.get(item.id) ?? [];
+    const latest = series.at(-1);
+    const text = item.restricted ? '공식 출처에서 확인' :
+      item.value == null ? '—' : `${format.format(item.value)} ${item.unit}`;
+    const signal = ['', ' · 주의', ' · 경계'][item.signal] ?? '';
+    card.append(element('p', text, 'number'),
+      element('div', `${item.status} · ${item.date ?? '관측일 없음'}${signal}`, 'meta'));
+    if (latest) {
+      const recent = series.filter(row => row.time >= latest.time - 365 * 86400000);
+      if (recent.length > 1) card.append(chart(recent, item.name));
+      if (!item.date) {
+        card.append(element('p', '그래프는 이전에 저장된 관측치입니다.', 'meta'));
+      }
+    }
+    if (!item.restricted) {
+      const list = element('dl');
+      for (const period of ['직전', '5거래일', '4주', '3개월', '1년']) {
+        const delta = item.trends[period];
+        list.append(element('dt', period),
+          element('dd', delta ? `${delta.change > 0 ? '+' : ''}${format.format(delta.change)} ${item.unit}` : '—'));
+      }
+      card.append(list);
+    }
+    item.source.split(' | ').forEach((url, index) => {
+      const link = element('a', index === 0 ? '공식 출처' : ' · 계산 출처');
+      link.href = url;
+      card.append(link);
+    });
+    cards.append(card);
+  }
+}
+render().catch(() => {
+  document.querySelector('#summary').textContent = '최신 요약을 읽을 수 없습니다. 잠시 후 다시 열어 주세요.';
+});
+</script>
+</body>
+</html>

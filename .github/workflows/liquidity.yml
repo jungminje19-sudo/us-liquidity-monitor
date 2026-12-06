@@ -1,0 +1,101 @@
+name: 미국 유동성 모니터
+
+on:
+  schedule:
+    - cron: '15 22 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'LICENSE']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: us-liquidity-monitor
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    outputs:
+      verified: ${{ steps.collect.outputs.verified }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m unittest discover -s tests -v
+      - id: collect
+        run: |
+          set +e
+          previous=""
+          if git ls-remote --exit-code origin refs/heads/liquidity-data >/dev/null; then
+            git fetch --depth=1 origin liquidity-data || exit 1
+            git worktree add --detach archive FETCH_HEAD || exit 1
+            previous=archive/history.csv
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+          fi
+          python monitor.py --public --output public --previous "$previous"
+          status=$?
+          if [ "$status" -ne 0 ] && [ "$status" -ne 2 ]; then exit "$status"; fi
+          test -s public/latest.json && test -s public/history.csv || exit 1
+          echo "verified=$status" >> "$GITHUB_OUTPUT"
+          cat public/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save public data history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -d archive ]; then
+            mkdir archive
+            git -C archive init -b liquidity-data
+            git -C archive remote add origin "$(git remote get-url origin)"
+            header=$(git config --local --get http.https://github.com/.extraheader)
+            git -C archive config --local http.https://github.com/.extraheader "$header"
+            git -C archive config user.name "github-actions[bot]"
+            git -C archive config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          fi
+          cp public/history.csv public/latest.json public/report.md archive/
+          git -C archive add history.csv latest.json report.md
+          if ! git -C archive diff --cached --quiet; then
+            git -C archive commit -m "Update US liquidity observations"
+            git -C archive push origin HEAD:refs/heads/liquidity-data
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+  check:
+    needs: [collect, deploy]
+    if: ${{ always() && needs.collect.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check collection completeness and deployment
+        env:
+          COLLECTION_STATUS: ${{ needs.collect.outputs.verified }}
+          DEPLOY_STATUS: ${{ needs.deploy.result }}
+        run: |
+          if [ "$COLLECTION_STATUS" != "0" ]; then
+            echo "::error::One or more indicators failed validation. See the run summary."
+            exit 1
+          fi
+          test "$DEPLOY_STATUS" = success
