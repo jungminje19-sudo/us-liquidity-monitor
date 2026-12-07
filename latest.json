@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-06T12:41:18+09:00",
+  "updated_kst": "2026-12-07T12:27:19+09:00",
   "risk": "주의",
   "verified": 8,
   "indicators": [
@@ -8,7 +8,7 @@
       "name": "상설 레포 사용액",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-10-31&endDate=2026-12-05&operationTypes=Repo",
+      "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-01&endDate=2026-12-06&operationTypes=Repo",
       "date": "2026-12-04",
       "value": 0.001,
       "trends": {
@@ -76,7 +76,7 @@
       "name": "은행 지급준비금",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-10-31",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-01",
       "date": "2026-12-02",
       "value": 2905.422,
       "trends": {
@@ -106,7 +106,7 @@
       "name": "ON RRP",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-10-31",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-01",
       "date": "2026-12-04",
       "value": 0.504,
       "trends": {
@@ -140,7 +140,7 @@
       "name": "재무부 일반계정 (TGA)",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-10-31",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-01",
       "date": "2026-12-02",
       "value": 962.7,
       "trends": {
@@ -170,7 +170,7 @@
       "name": "SOFR − IORB",
       "unit": "bp",
       "status": "확인",
-      "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-10-31",
+      "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-01",
       "date": "2026-12-03",
       "value": 3.0,
       "trends": {

@@ -1,6 +1,6 @@
 # 미국 유동성 일일 보고서
 
-수집 시각(KST) 2026-12-06T12:41:18+09:00
+수집 시각(KST) 2026-12-07T12:27:19+09:00
 
 **종합 위험도 주의 · 검증 8/8**
 
@@ -24,12 +24,12 @@
 
 ## 공식 출처
 
-- 상설 레포 사용액 · [공식 데이터 1](https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-10-31&endDate=2026-12-05&operationTypes=Repo)
+- 상설 레포 사용액 · [공식 데이터 1](https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-01&endDate=2026-12-06&operationTypes=Repo)
 - SOFR · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json)
-- 은행 지급준비금 · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-10-31)
-- ON RRP · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-10-31)
-- 재무부 일반계정 (TGA) · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-10-31)
-- SOFR − IORB · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json) / [공식 데이터 2](https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-10-31)
+- 은행 지급준비금 · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-01)
+- ON RRP · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-01)
+- 재무부 일반계정 (TGA) · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-01)
+- SOFR − IORB · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json) / [공식 데이터 2](https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-01)
 - 하이일드 신용 스프레드 · [공식 데이터 1](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)
 - Cboe VIX · [공식 데이터 1](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv)
 
