@@ -1,6 +1,6 @@
 # 미국 유동성 일일 보고서
 
-수집 시각(KST) 2026-12-07T12:27:19+09:00
+수집 시각(KST) 2026-12-08T16:40:14+09:00
 
 **종합 위험도 주의 · 검증 8/8**
 
@@ -8,14 +8,14 @@
 
 | 지표 | 상태 | 관측일 | 값 | 직전 변화 | 5거래일 | 4주 | 3개월 | 1년 |
 |---|---|---|---:|---:|---:|---:|---:|---:|
-| 상설 레포 사용액 | 확인 | 2026-12-04 | 0.001 십억 달러 | -1.009 | -23.149 | +0.001 | +0.001 | -0.001 |
-| SOFR | 확인 | 2026-12-03 | 3.930 % | -0.060 | -0.020 | +0.010 | +0.270 | -0.020 |
+| 상설 레포 사용액 | 확인 | 2026-12-07 | 0.008 십억 달러 | +0.007 | -41.660 | +0.003 | +0.008 | +0.006 |
+| SOFR | 확인 | 2026-12-04 | 3.910 % | -0.020 | -0.070 | +0.020 | +0.260 | -0.010 |
 | 은행 지급준비금 | 확인 | 2026-12-02 | 2,905.422 십억 달러 | -58.245 | — | -24.666 | +10.891 | +8.836 |
-| ON RRP | 확인 | 2026-12-04 | 0.504 십억 달러 | -0.436 | +0.154 | +0.354 | -0.171 | -1.729 |
+| ON RRP | 확인 | 2026-12-07 | 0.686 십억 달러 | +0.182 | +0.444 | +0.434 | +0.011 | -0.799 |
 | 재무부 일반계정 (TGA) | 확인 | 2026-12-02 | 962.700 십억 달러 | +60.662 | — | +5.525 | -5.235 | +59.306 |
-| SOFR − IORB | 확인 | 2026-12-03 | 3.000 bp | -6.000 | -2.000 | +1.000 | +2.000 | -2.000 |
-| 하이일드 신용 스프레드 | 확인 | 2026-12-03 | 출처에서 확인 | — | — | — | — | — |
-| Cboe VIX | 확인 | 2026-12-04 | 21.670 포인트 | +3.210 | -2.140 | -3.970 | +7.140 | +5.890 |
+| SOFR − IORB | 확인 | 2026-12-04 | 1.000 bp | -2.000 | -7.000 | +2.000 | +1.000 | -1.000 |
+| 하이일드 신용 스프레드 | 확인 | 2026-12-04 | 출처에서 확인 | — | — | — | — | — |
+| Cboe VIX | 확인 | 2026-12-07 | 23.260 포인트 | +1.590 | +1.410 | +3.340 | +7.960 | +7.850 |
 
 ## 위험 신호
 
@@ -24,12 +24,12 @@
 
 ## 공식 출처
 
-- 상설 레포 사용액 · [공식 데이터 1](https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-01&endDate=2026-12-06&operationTypes=Repo)
+- 상설 레포 사용액 · [공식 데이터 1](https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-03&endDate=2026-12-08&operationTypes=Repo)
 - SOFR · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json)
-- 은행 지급준비금 · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-01)
-- ON RRP · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-01)
-- 재무부 일반계정 (TGA) · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-01)
-- SOFR − IORB · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json) / [공식 데이터 2](https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-01)
+- 은행 지급준비금 · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-03)
+- ON RRP · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-03)
+- 재무부 일반계정 (TGA) · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-03)
+- SOFR − IORB · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json) / [공식 데이터 2](https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-03)
 - 하이일드 신용 스프레드 · [공식 데이터 1](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)
 - Cboe VIX · [공식 데이터 1](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv)
 
