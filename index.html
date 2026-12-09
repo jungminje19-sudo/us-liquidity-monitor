@@ -60,8 +60,8 @@ async function get(path) {
 async function render() {
   const summary = document.querySelector('#summary');
   const data = await (await get('latest.json')).json();
-  summary.textContent = `종합 위험도 ${data.risk ?? '판정 보류'} · 검증 ${data.verified}/8 · ${data.updated_kst.slice(0, 16).replace('T', ' ')} KST`;
-  summary.dataset.alert = data.verified !== 8 || ['주의', '경계', '심각'].includes(data.risk);
+  summary.textContent = `현재 관측 위험도 ${data.risk_current ?? '판정 보류'} · 최근 반복 신호 위험도 ${data.risk_recent ?? data.risk ?? '판정 보류'} · 검증 ${data.verified}/8 · ${data.updated_kst.slice(0, 16).replace('T', ' ')} KST`;
+  summary.dataset.alert = data.verified !== 8 || [data.risk_current, data.risk_recent ?? data.risk].some(r => ['주의', '경계', '심각'].includes(r));
   const history = new Map();
   try {
     const csv = await (await get('history.csv')).text();
@@ -81,9 +81,14 @@ async function render() {
     const latest = series.at(-1);
     const text = item.restricted ? '공식 출처에서 확인' :
       item.value == null ? '—' : `${format.format(item.value)} ${item.unit}`;
-    const signal = ['', ' · 주의', ' · 경계'][item.signal] ?? '';
+    const signal = ['정상', '주의', '경계'];
+    const riskText = ` · 현재 ${signal[item.current_signal] ?? '미평가'} / 최근 ${signal[item.signal] ?? '미평가'}`;
     card.append(element('p', text, 'number'),
-      element('div', `${item.status} · ${item.date ?? '관측일 없음'}${signal}`, 'meta'));
+      element('div', `${item.status} · ${item.date ?? '관측일 없음'}${riskText}`, 'meta'));
+    if (item.last_verified && !item.restricted) {
+      const cached = item.last_verified;
+      card.append(element('p', `이전 보관값 (재검증 안 됨): ${format.format(cached.value)} ${item.unit} · ${cached.date}`, 'meta'));
+    }
     if (latest) {
       const recent = series.filter(row => row.time >= latest.time - 365 * 86400000);
       if (recent.length > 1) card.append(chart(recent, item.name));
@@ -96,7 +101,7 @@ async function render() {
       for (const period of ['직전', '5거래일', '4주', '3개월', '1년']) {
         const delta = item.trends[period];
         list.append(element('dt', period),
-          element('dd', delta ? `${delta.change > 0 ? '+' : ''}${format.format(delta.change)} ${item.unit}` : '—'));
+          element('dd', delta ? `${delta.change > 0 ? '+' : ''}${format.format(delta.change)} ${item.unit} (${delta.date})` : (period === '5거래일' && ['reserves','tga'].includes(item.id) ? '해당 없음' : '미확인')));
       }
       card.append(list);
     }
