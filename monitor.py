@@ -161,7 +161,7 @@ def trends(values, weekly):
     return changes
 
 
-def score(values, changes, severity_dates):
+def score(values, changes, severity_dates, current=False):
     def level(value, caution, alert):
         return int(value >= caution) + int(value >= alert)
 
@@ -169,7 +169,7 @@ def score(values, changes, severity_dates):
         return values[key][max(values[key])]
 
     def sustained(key, caution, alert, exclude_month_end=False):
-        recent = sorted(values[key])[-5:]
+        recent = sorted(values[key])[-(1 if current else 5):]
         if exclude_month_end:
             def month_end(day):
                 following = day + timedelta(days=1)
@@ -178,13 +178,15 @@ def score(values, changes, severity_dates):
                 return following.month != day.month
             recent = [day for day in recent if not month_end(day)]
         levels = sorted((level(values[key][day], caution, alert) for day in recent), reverse=True)
+        if current:
+            return levels[0] if levels else 0
         return levels[1] if len(levels) >= 2 else 0
 
     if any(severity_dates[key] != "확인" for key in ("srf", "spread", "reserves", "tga", "hy", "vix")):
         return None, {}
     reserve_change = changes["reserves"].get("4주")
     tga_change = changes["tga"].get("직전")
-    if not reserve_change or not tga_change or len(values["spread"]) < 5 or len(values["srf"]) < 5:
+    if not reserve_change or not tga_change or (not current and (len(values["spread"]) < 5 or len(values["srf"]) < 5)):
         return None, {}
     reserve_base = latest("reserves") - reserve_change["change"]
     if reserve_base <= 0:
@@ -197,8 +199,10 @@ def score(values, changes, severity_dates):
         "hy": level(latest("hy"), 400, 500),
         "vix": level(latest("vix"), 25, 30),
     }
-    severe = sum(value == 2 for value in signals.values())
-    points = sum(signals.values())
+    # SRF and the spread measure the same funding-risk area.
+    grouped = [max(signals['srf'], signals['spread'])] + [signals[key] for key in ('reserves', 'tga', 'hy', 'vix')]
+    severe = sum(value == 2 for value in grouped)
+    points = sum(grouped)
     rank = 4 if severe >= 3 else 3 if severe or points >= 4 else min(points, 2)
     return LEVELS[rank], signals
 
@@ -223,11 +227,13 @@ def publish(output, previous, now, collected, public):
                             if series[key] and day < min(series[key])} | series[key], key in WEEKLY)
                for key in LABELS}
     risk, signals = score(series, changes, statuses)
-    result = {"updated_kst": now.isoformat(timespec="seconds"), "risk": risk,
+    risk_current, current_signals = score(series, changes, statuses, current=True)
+    result = {"updated_kst": now.isoformat(timespec="seconds"), "risk": risk, "risk_recent": risk, "risk_current": risk_current,
               "verified": sum(status == "확인" for status in statuses.values()),
               "indicators": [], "schema_version": 1}
     report = ["# 미국 유동성 일일 보고서", "", f"수집 시각(KST) {result['updated_kst']}", "",
-              f"**종합 위험도 {risk or '판정 보류'} · 검증 {result['verified']}/8**", ""]
+              f"**종합 위험도 {risk or '판정 보류'} · 검증 {result['verified']}/8**", "",
+              f"현재 관측 위험도: {risk_current or '판정 보류'} · 최근 반복 신호 위험도: {risk or '판정 보류'}", ""]
     if risk in LEVELS[2:]:
         report.extend([f"**경보 · 종합 위험도 {risk}**", ""])
     if result["verified"] != 8:
@@ -246,23 +252,27 @@ def publish(output, previous, now, collected, public):
                     "value": None if restricted or not last else round(values[last], 6),
                     "trends": {} if restricted else changes[key],
                     "errors": errors, "restricted": restricted,
-                    "signal": signals.get(key)}
+                    "signal": signals.get(key), "current_signal": current_signals.get(key)}
             if restricted:
                 item["source"] = f"{FRED}/series/BAMLH0A0HYM2"
             result["indicators"].append(item)
             display = "출처에서 확인" if restricted else (
                 "—" if item["value"] is None else f"{item['value']:,.3f} {unit}")
-            moves = [f"{item['trends'][label]['change']:+,.3f}" if label in item["trends"] else "—"
+            moves = [f"{item['trends'][label]['change']:+,.3f} ({item['trends'][label]['date']})" if label in item["trends"] else "—"
                      for label in PERIODS]
             report.append(f"| {name} | {status} | {item['date'] or '—'} | {display} | " + " | ".join(moves) + " |")
             if not restricted:
                 archive = old_rows[key] | values
                 writer.writerows((key, day.isoformat(), round(archive[day], 6), unit)
                                  for day in sorted(archive))
-    report.extend(["", "## 위험 신호", ""])
+    report.extend(["", "## 최근 반복 신호 포함 위험 신호", ""])
     active = [f"- {LABELS[key][0]} · {'경계' if value == 2 else '주의'}"
               for key, value in signals.items() if value]
     report.extend(active or ["- 기준을 넘은 신호 없음" if risk else "- 검증된 핵심 관측치 또는 비교 기간 부족"])
+    report.extend(["", "## 현재 관측 위험 신호", ""])
+    report.extend([f"- {LABELS[key][0]} · {'경계' if value == 2 else '주의'}"
+                   for key, value in current_signals.items() if value]
+                  or ["- 기준을 넘은 신호 없음" if risk_current else "- 검증된 핵심 관측치 또는 비교 기간 부족"])
     report.extend(["", "## 공식 출처", ""])
     for item in result["indicators"]:
         report.append("- " + item["name"] + " · " + " / ".join(
