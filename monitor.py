@@ -5,6 +5,7 @@ import csv
 import io
 import json
 import math
+import re
 import shutil
 import sys
 import time
@@ -65,6 +66,29 @@ def fred(code, factor=1):
     )
 
 
+def fred_text_series(body, code, factor=1):
+    # FRED's human-readable data endpoint uses a dated two-column table.
+    if not re.search(r"(?m)^\s*Series ID:\s*" + re.escape(code) + r"\s*$", body) and not re.search(r"(?m)^\s*DATE\s+" + re.escape(code) + r"\s*$", body):
+        raise ValueError("FRED 텍스트 시리즈 식별자 불일치")
+    values = {}
+    for row in body.splitlines():
+        match = re.fullmatch(r"\s*(\d{4}-\d{2}-\d{2})\s+(\S+)\s*", row)
+        if not match or match[2] == ".":
+            continue
+        day = date.fromisoformat(match[1])
+        if day in values:
+            raise ValueError("중복 관측일")
+        values[day] = float(match[2]) * factor
+    if not values:
+        raise ValueError("FRED 텍스트 관측치 없음")
+    return values
+
+
+def fred_text(code, factor=1):
+    return (f"{FRED}/data/{code}.txt",
+            lambda body: fred_text_series(body, code, factor))
+
+
 def repo_series(body, key, operation_type):
     operations = json.loads(body)["repo"]["operations"]
     totals = defaultdict(float)
@@ -93,15 +117,15 @@ SOURCES = {
     "sofr": [(f"{NY}/rates/secured/sofr/last/400.json",
               lambda body: {date.fromisoformat(row["effectiveDate"]): float(row["percentRate"])
                             for row in json.loads(body)["refRates"] if row["type"] == "SOFR"}),
-             fred("SOFR")],
-    "reserves": [fred("WRESBAL", 0.001)],
+             fred("SOFR"), fred_text("SOFR")],
+    "reserves": [fred("WRESBAL", 0.001), fred_text("WRESBAL", 0.001)],
     "rrp": [fred("RRPONTSYD"), (f"{NY}/rp/reverserepo/all/results/last/400.json",
-                               lambda body: repo_series(body, "totalAmtAccepted", "Reverse Repo"))],
-    "tga": [fred("WTREGEN", 0.001)],
-    "iorb": [fred("IORB")],
-    "hy": [fred("BAMLH0A0HYM2", 100)],
+                               lambda body: repo_series(body, "totalAmtAccepted", "Reverse Repo")), fred_text("RRPONTSYD")],
+    "tga": [fred("WTREGEN", 0.001), fred_text("WTREGEN", 0.001)],
+    "iorb": [fred("IORB"), fred_text("IORB")],
+    "hy": [fred("BAMLH0A0HYM2", 100), fred_text("BAMLH0A0HYM2", 100)],
     "vix": [(CBOE, lambda body: csv_series(body, ("DATE",), "CLOSE", fmt="%m/%d/%Y")),
-            fred("VIXCLS")],
+            fred("VIXCLS"), fred_text("VIXCLS")],
 }
 RANGES = {"srf": (0, 500), "sofr": (-5, 30), "reserves": (0, 20000),
           "rrp": (0, 10000), "tga": (0, 10000), "iorb": (-5, 30),
@@ -207,6 +231,47 @@ def score(values, changes, severity_dates, current=False):
     return LEVELS[rank], signals
 
 
+def expected_morning_dates(now):
+    # Conservative weekday lower bounds for KST morning. Holidays or source
+    # delays disable reuse rather than pretending a publication has occurred.
+    kst = now.astimezone(ZoneInfo("Asia/Seoul"))
+    day = kst.date()
+    def prior_weekday(d):
+        d -= timedelta(days=1)
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+        return d
+    market_day = prior_weekday(day)
+    lagged_day = prior_weekday(market_day)
+    friday = day - timedelta(days=(day.weekday() - 4) % 7)
+    weekly = friday - timedelta(days=2)
+    return {key: weekly if key in WEEKLY else lagged_day if key in ("sofr", "spread", "hy") else market_day
+            for key in LABELS}
+
+
+def fresh_for_reuse(snapshot, now):
+    try:
+        kst = now.astimezone(ZoneInfo("Asia/Seoul"))
+        prev = datetime.fromisoformat(snapshot["updated_kst"]).astimezone(ZoneInfo("Asia/Seoul"))
+        # Never skip the first 07:15-or-later collection; later manual/push runs
+        # are always forced by the workflow. Avoid reuse outside KST morning.
+        if not (7 * 60 + 15 <= kst.hour * 60 + kst.minute < 13 * 60
+                and 7 * 60 + 15 <= prev.hour * 60 + prev.minute
+                and prev.date() == kst.date()
+                and timedelta(0) <= kst - prev <= timedelta(minutes=45)
+                and snapshot["verified"] == 8
+                and snapshot.get("risk_current") is not None
+                and snapshot.get("risk_recent") is not None):
+            return False
+        items = {item["id"]: item for item in snapshot["indicators"]}
+        floors = expected_morning_dates(kst)
+        return all(items[key]["status"] == "확인" and
+                   floors[key] <= date.fromisoformat(items[key]["date"]) <= kst.date()
+                   for key in LABELS)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
 def publish(output, previous, now, collected, public):
     output.mkdir(parents=True, exist_ok=True)
     old_rows = defaultdict(dict)
@@ -221,11 +286,17 @@ def publish(output, previous, now, collected, public):
     if spread:
         spread_status = "확인" if sofr_status == iorb_status == "확인" and max(spread) == max(sofr) else "관측 지연"
     collected["spread"] = (spread, f"{sofr_url} | {iorb_url}", spread_status, sofr_errors + iorb_errors)
-    series = {key: collected[key][0] for key in LABELS}
-    statuses = {key: collected[key][2] for key in LABELS}
-    changes = {key: trends({day: value for day, value in old_rows[key].items()
-                            if series[key] and day < min(series[key])} | series[key], key in WEEKLY)
-               for key in LABELS}
+    # Historical cache fills gaps but never upgrades an unsuccessful fetch.
+    series = {}
+    statuses = {}
+    for key in LABELS:
+        values, source, status, errors = collected[key]
+        if values and old_rows[key] and max(old_rows[key]) > max(values):
+            status = "관측 지연"
+            collected[key] = (values, source, status, errors + ["보관본보다 오래된 공식 응답"])
+        statuses[key] = status
+        series[key] = ({day: value for day, value in old_rows[key].items() if values and day <= max(values)} | values)
+    changes = {key: trends(series[key], key in WEEKLY) for key in LABELS}
     risk, signals = score(series, changes, statuses)
     risk_current, current_signals = score(series, changes, statuses, current=True)
     result = {"updated_kst": now.isoformat(timespec="seconds"), "risk": risk, "risk_recent": risk, "risk_current": risk_current,
@@ -255,12 +326,21 @@ def publish(output, previous, now, collected, public):
                     "signal": signals.get(key), "current_signal": current_signals.get(key)}
             if restricted:
                 item["source"] = f"{FRED}/series/BAMLH0A0HYM2"
+            # Explicitly separate stored values from this run's verification.
+            if not restricted and status != "확인" and old_rows[key]:
+                cached_day = max(old_rows[key])
+                item["last_verified"] = {"date": cached_day.isoformat(),
+                    "value": round(old_rows[key][cached_day], 6),
+                    "trends": trends(old_rows[key], key in WEEKLY)}
             result["indicators"].append(item)
             display = "출처에서 확인" if restricted else (
                 "—" if item["value"] is None else f"{item['value']:,.3f} {unit}")
             moves = [f"{item['trends'][label]['change']:+,.3f} ({item['trends'][label]['date']})" if label in item["trends"] else "—"
                      for label in PERIODS]
             report.append(f"| {name} | {status} | {item['date'] or '—'} | {display} | " + " | ".join(moves) + " |")
+            if "last_verified" in item:
+                cache = item["last_verified"]
+                report.append(f"| ↳ 이전 보관값 (재검증 안 됨) | 참고 | {cache['date']} | {cache['value']:,.3f} {unit} | — | — | — | — | — |")
             if not restricted:
                 archive = old_rows[key] | values
                 writer.writerows((key, day.isoformat(), round(archive[day], 6), unit)
@@ -292,9 +372,23 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "output")
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--public", action="store_true")
+    parser.add_argument("--reuse-if-fresh", action="store_true")
     args = parser.parse_args()
     now = datetime.now(ZoneInfo("Asia/Seoul"))
     today = now.astimezone(ZoneInfo("America/New_York")).date()
+    if args.reuse_if_fresh and args.previous and args.previous.is_file():
+        archive = args.previous.parent
+        try:
+            snapshot = json.loads((archive / "latest.json").read_text(encoding="utf-8"))
+            if fresh_for_reuse(snapshot, now) and (archive / "report.md").is_file():
+                args.output.mkdir(parents=True, exist_ok=True)
+                for filename in ("latest.json", "report.md", "history.csv"):
+                    shutil.copyfile(archive / filename, args.output / filename)
+                shutil.copyfile(ROOT / "index.html", args.output / "index.html")
+                print("SKIP: recent complete observation set; original collection timestamp preserved")
+                return 0
+        except (OSError, ValueError, TypeError):
+            pass
     with ThreadPoolExecutor(max_workers=5) as pool:
         collected = dict(zip(SOURCES, pool.map(lambda key: collect(key, today), SOURCES)))
     result = publish(args.output, args.previous, now, collected, args.public)
