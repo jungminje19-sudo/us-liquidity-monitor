@@ -1,9 +1,9 @@
 {
-  "updated_kst": "2026-12-09T18:33:58+09:00",
-  "risk": null,
-  "risk_recent": null,
-  "risk_current": null,
-  "verified": 4,
+  "updated_kst": "2026-12-09T19:06:24+09:00",
+  "risk": "관찰",
+  "risk_recent": "관찰",
+  "risk_current": "관찰",
+  "verified": 8,
   "indicators": [
     {
       "id": "srf",
@@ -37,8 +37,8 @@
       },
       "errors": [],
       "restricted": false,
-      "signal": null,
-      "current_signal": null
+      "signal": 0,
+      "current_signal": 0
     },
     {
       "id": "sofr",
@@ -79,26 +79,39 @@
       "id": "reserves",
       "name": "은행 지급준비금",
       "unit": "십억 달러",
-      "status": "조회 실패",
+      "status": "확인",
       "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-04",
-      "date": null,
-      "value": null,
-      "trends": {},
-      "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-04 · TimeoutError: The read operation timed out"
-      ],
+      "date": "2026-12-02",
+      "value": 2905.422,
+      "trends": {
+        "직전": {
+          "date": "2026-11-25",
+          "change": -58.245
+        },
+        "4주": {
+          "date": "2026-11-04",
+          "change": -24.666
+        },
+        "3개월": {
+          "date": "2026-09-02",
+          "change": 10.891
+        },
+        "1년": {
+          "date": "2025-11-26",
+          "change": 8.836
+        }
+      },
+      "errors": [],
       "restricted": false,
-      "signal": null,
-      "current_signal": null
+      "signal": 0,
+      "current_signal": 0
     },
     {
       "id": "rrp",
       "name": "ON RRP",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/400.json",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-04",
       "date": "2026-12-08",
       "value": 0.481,
       "trends": {
@@ -123,11 +136,7 @@
           "change": -1.222
         }
       },
-      "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-04 · TimeoutError: The read operation timed out"
-      ],
+      "errors": [],
       "restricted": false,
       "signal": null,
       "current_signal": null
@@ -136,55 +145,81 @@
       "id": "tga",
       "name": "재무부 일반계정 (TGA)",
       "unit": "십억 달러",
-      "status": "조회 실패",
+      "status": "확인",
       "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-04",
-      "date": null,
-      "value": null,
-      "trends": {},
-      "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-04 · TimeoutError: The read operation timed out"
-      ],
+      "date": "2026-12-02",
+      "value": 962.7,
+      "trends": {
+        "직전": {
+          "date": "2026-11-25",
+          "change": 60.662
+        },
+        "4주": {
+          "date": "2026-11-04",
+          "change": 5.525
+        },
+        "3개월": {
+          "date": "2026-09-02",
+          "change": -5.235
+        },
+        "1년": {
+          "date": "2025-11-26",
+          "change": 59.306
+        }
+      },
+      "errors": [],
       "restricted": false,
-      "signal": null,
-      "current_signal": null
+      "signal": 1,
+      "current_signal": 1
     },
     {
       "id": "spread",
       "name": "SOFR − IORB",
       "unit": "bp",
-      "status": "조회 실패",
+      "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-04",
-      "date": null,
-      "value": null,
-      "trends": {},
-      "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-04 · TimeoutError: The read operation timed out"
-      ],
+      "date": "2026-12-07",
+      "value": 1.0,
+      "trends": {
+        "직전": {
+          "date": "2026-12-04",
+          "change": 0.0
+        },
+        "5거래일": {
+          "date": "2026-11-30",
+          "change": -12.0
+        },
+        "4주": {
+          "date": "2026-11-09",
+          "change": 3.0
+        },
+        "3개월": {
+          "date": "2026-09-04",
+          "change": 1.0
+        },
+        "1년": {
+          "date": "2025-12-05",
+          "change": -2.0
+        }
+      },
+      "errors": [],
       "restricted": false,
-      "signal": null,
-      "current_signal": null
+      "signal": 0,
+      "current_signal": 0
     },
     {
       "id": "hy",
       "name": "하이일드 신용 스프레드",
       "unit": "bp",
-      "status": "조회 실패",
+      "status": "확인",
       "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "date": null,
+      "date": "2026-12-07",
       "value": null,
       "trends": {},
-      "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-04 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-04 · TimeoutError: The read operation timed out"
-      ],
+      "errors": [],
       "restricted": true,
-      "signal": null,
-      "current_signal": null
+      "signal": 0,
+      "current_signal": 0
     },
     {
       "id": "vix",
@@ -218,8 +253,8 @@
       },
       "errors": [],
       "restricted": false,
-      "signal": null,
-      "current_signal": null
+      "signal": 0,
+      "current_signal": 0
     }
   ],
   "schema_version": 1
