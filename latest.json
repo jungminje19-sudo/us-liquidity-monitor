@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-11T00:26:33+09:00",
+  "updated_kst": "2026-12-11T03:50:13+09:00",
   "risk": "관찰",
   "risk_recent": "관찰",
   "risk_current": "관찰",
@@ -12,27 +12,27 @@
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-05&endDate=2026-12-10&operationTypes=Repo",
       "date": "2026-12-10",
-      "value": 0.002,
+      "value": 0.003,
       "trends": {
         "직전": {
           "date": "2026-12-09",
-          "change": -0.007
+          "change": -0.006
         },
         "5거래일": {
           "date": "2026-12-03",
-          "change": -1.008
+          "change": -1.007
         },
         "4주": {
           "date": "2026-11-12",
-          "change": 0.001
+          "change": 0.002
         },
         "3개월": {
           "date": "2026-09-10",
-          "change": 0.001
+          "change": 0.002
         },
         "1년": {
           "date": "2025-12-10",
-          "change": 0.001
+          "change": 0.002
         }
       },
       "errors": [],
@@ -213,7 +213,7 @@
       "unit": "bp",
       "status": "확인",
       "source": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "value": null,
       "trends": {},
       "errors": [],
