@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-11T03:50:13+09:00",
+  "updated_kst": "2026-12-11T19:34:50+09:00",
   "risk": "관찰",
   "risk_recent": "관찰",
   "risk_current": "관찰",
@@ -10,7 +10,7 @@
       "name": "상설 레포 사용액",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-05&endDate=2026-12-10&operationTypes=Repo",
+      "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-06&endDate=2026-12-11&operationTypes=Repo",
       "date": "2026-12-10",
       "value": 0.003,
       "trends": {
@@ -80,25 +80,25 @@
       "name": "은행 지급준비금",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-05",
-      "date": "2026-12-02",
-      "value": 2905.422,
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-06",
+      "date": "2026-12-09",
+      "value": 2992.295,
       "trends": {
         "직전": {
-          "date": "2026-11-25",
-          "change": -58.245
+          "date": "2026-12-02",
+          "change": 86.873
         },
         "4주": {
-          "date": "2026-11-04",
-          "change": -24.666
+          "date": "2026-11-11",
+          "change": 31.692
         },
         "3개월": {
-          "date": "2026-09-02",
-          "change": 10.891
+          "date": "2026-09-09",
+          "change": 0.985
         },
         "1년": {
-          "date": "2025-11-26",
-          "change": 8.836
+          "date": "2025-12-03",
+          "change": 134.011
         }
       },
       "errors": [],
@@ -111,29 +111,29 @@
       "name": "ON RRP",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-05",
-      "date": "2026-12-09",
-      "value": 0.281,
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-06",
+      "date": "2026-12-10",
+      "value": 2.645,
       "trends": {
         "직전": {
-          "date": "2026-12-08",
-          "change": -0.2
+          "date": "2026-12-09",
+          "change": 2.364
         },
         "5거래일": {
-          "date": "2026-12-02",
-          "change": -0.595
+          "date": "2026-12-03",
+          "change": 1.705
         },
         "4주": {
-          "date": "2026-11-10",
-          "change": 0.129
+          "date": "2026-11-12",
+          "change": 2.395
         },
         "3개월": {
-          "date": "2026-09-09",
-          "change": -0.151
+          "date": "2026-09-10",
+          "change": -2.091
         },
         "1년": {
-          "date": "2025-12-09",
-          "change": -2.93
+          "date": "2025-12-10",
+          "change": -2.4
         }
       },
       "errors": [],
@@ -146,38 +146,38 @@
       "name": "재무부 일반계정 (TGA)",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-05",
-      "date": "2026-12-02",
-      "value": 962.7,
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-06",
+      "date": "2026-12-09",
+      "value": 867.519,
       "trends": {
         "직전": {
-          "date": "2026-11-25",
-          "change": 60.662
+          "date": "2026-12-02",
+          "change": -95.181
         },
         "4주": {
-          "date": "2026-11-04",
-          "change": 5.525
+          "date": "2026-11-11",
+          "change": -46.851
         },
         "3개월": {
-          "date": "2026-09-02",
-          "change": -5.235
+          "date": "2026-09-09",
+          "change": -15.816
         },
         "1년": {
-          "date": "2025-11-26",
-          "change": 59.306
+          "date": "2025-12-03",
+          "change": -69.648
         }
       },
       "errors": [],
       "restricted": false,
-      "signal": 1,
-      "current_signal": 1
+      "signal": 0,
+      "current_signal": 0
     },
     {
       "id": "spread",
       "name": "SOFR − IORB",
       "unit": "bp",
       "status": "확인",
-      "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-05",
+      "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-06",
       "date": "2026-12-09",
       "value": 1.0,
       "trends": {
@@ -227,34 +227,34 @@
       "unit": "포인트",
       "status": "확인",
       "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-      "date": "2026-12-09",
-      "value": 20.73,
+      "date": "2026-12-10",
+      "value": 26.23,
       "trends": {
         "직전": {
-          "date": "2026-12-08",
-          "change": -1.1
+          "date": "2026-12-09",
+          "change": 5.5
         },
         "5거래일": {
-          "date": "2026-12-02",
-          "change": 2.52
+          "date": "2026-12-03",
+          "change": 7.77
         },
         "4주": {
-          "date": "2026-11-11",
-          "change": 3.24
+          "date": "2026-11-12",
+          "change": 7.53
         },
         "3개월": {
-          "date": "2026-09-09",
-          "change": 4.27
+          "date": "2026-09-10",
+          "change": 8.39
         },
         "1년": {
-          "date": "2025-12-09",
-          "change": 3.8
+          "date": "2025-12-10",
+          "change": 10.46
         }
       },
       "errors": [],
       "restricted": false,
-      "signal": 0,
-      "current_signal": 0
+      "signal": 1,
+      "current_signal": 1
     }
   ],
   "schema_version": 1
