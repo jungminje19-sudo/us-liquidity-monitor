@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-12T05:00:44+09:00",
+  "updated_kst": "2026-12-12T19:43:02+09:00",
   "risk": null,
   "risk_recent": null,
   "risk_current": null,
@@ -10,7 +10,7 @@
       "name": "상설 레포 사용액",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-06&endDate=2026-12-11&operationTypes=Repo",
+      "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-07&endDate=2026-12-12&operationTypes=Repo",
       "date": "2026-12-11",
       "value": 0.001,
       "trends": {
@@ -80,14 +80,14 @@
       "name": "은행 지급준비금",
       "unit": "십억 달러",
       "status": "조회 실패",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-06",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-07",
       "date": null,
       "value": null,
       "trends": {},
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-06 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-07 · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WRESBAL.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WRESBAL.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WRESBAL.txt · TimeoutError: The read operation timed out"
@@ -149,9 +149,9 @@
         }
       },
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-06 · TimeoutError: The read operation timed out"
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-07 · TimeoutError: The read operation timed out"
       ],
       "restricted": false,
       "signal": null,
@@ -162,14 +162,14 @@
       "name": "재무부 일반계정 (TGA)",
       "unit": "십억 달러",
       "status": "조회 실패",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-06",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-07",
       "date": null,
       "value": null,
       "trends": {},
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-06 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-07 · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WTREGEN.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WTREGEN.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WTREGEN.txt · TimeoutError: The read operation timed out"
@@ -205,14 +205,14 @@
       "name": "SOFR − IORB",
       "unit": "bp",
       "status": "조회 실패",
-      "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-06",
+      "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-07",
       "date": null,
       "value": null,
       "trends": {},
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-06 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-07 · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/IORB.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/IORB.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/IORB.txt · TimeoutError: The read operation timed out"
@@ -257,9 +257,9 @@
       "value": null,
       "trends": {},
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-06 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-06 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-07 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-07 · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/BAMLH0A0HYM2.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/BAMLH0A0HYM2.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/BAMLH0A0HYM2.txt · TimeoutError: The read operation timed out"
@@ -274,28 +274,28 @@
       "unit": "포인트",
       "status": "확인",
       "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-      "date": "2026-12-10",
-      "value": 26.23,
+      "date": "2026-12-11",
+      "value": 23.25,
       "trends": {
         "직전": {
-          "date": "2026-12-09",
-          "change": 5.5
+          "date": "2026-12-10",
+          "change": -2.98
         },
         "5거래일": {
-          "date": "2026-12-03",
-          "change": 7.77
+          "date": "2026-12-04",
+          "change": 1.58
         },
         "4주": {
-          "date": "2026-11-12",
-          "change": 7.53
+          "date": "2026-11-13",
+          "change": 3.95
         },
         "3개월": {
-          "date": "2026-09-10",
-          "change": 8.39
+          "date": "2026-09-11",
+          "change": 7.41
         },
         "1년": {
-          "date": "2025-12-10",
-          "change": 10.46
+          "date": "2025-12-11",
+          "change": 8.4
         }
       },
       "errors": [],
