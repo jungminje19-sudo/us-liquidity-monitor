@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-16T01:13:42+09:00",
+  "updated_kst": "2026-12-16T05:23:03+09:00",
   "risk": null,
   "risk_recent": null,
   "risk_current": null,
@@ -124,28 +124,28 @@
       "unit": "십억 달러",
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/400.json",
-      "date": "2026-12-14",
-      "value": 0.329,
+      "date": "2026-12-15",
+      "value": 0.332,
       "trends": {
         "직전": {
-          "date": "2026-12-11",
-          "change": -0.047
+          "date": "2026-12-14",
+          "change": 0.003
         },
         "5거래일": {
-          "date": "2026-12-07",
-          "change": -0.357
+          "date": "2026-12-08",
+          "change": -0.149
         },
         "4주": {
-          "date": "2026-11-16",
-          "change": 0.147
+          "date": "2026-11-17",
+          "change": -0.019
         },
         "3개월": {
-          "date": "2026-09-14",
-          "change": -1.091
+          "date": "2026-09-15",
+          "change": -0.368
         },
         "1년": {
-          "date": "2025-12-12",
-          "change": -0.509
+          "date": "2025-12-15",
+          "change": -2.269
         }
       },
       "errors": [
