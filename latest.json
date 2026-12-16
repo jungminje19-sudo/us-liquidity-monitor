@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-16T21:28:32+09:00",
+  "updated_kst": "2026-12-16T23:47:49+09:00",
   "risk": null,
   "risk_recent": null,
   "risk_current": null,
@@ -11,28 +11,28 @@
       "unit": "십억 달러",
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-11&endDate=2026-12-16&operationTypes=Repo",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "value": 0.0,
       "trends": {
         "직전": {
-          "date": "2026-12-14",
-          "change": -0.002
+          "date": "2026-12-15",
+          "change": 0.0
         },
         "5거래일": {
-          "date": "2026-12-08",
-          "change": -0.106
+          "date": "2026-12-09",
+          "change": -0.009
         },
         "4주": {
-          "date": "2026-11-17",
-          "change": -0.104
+          "date": "2026-11-18",
+          "change": 0.0
         },
         "3개월": {
-          "date": "2026-09-15",
-          "change": -0.102
+          "date": "2026-09-16",
+          "change": -0.254
         },
         "1년": {
-          "date": "2025-12-15",
-          "change": -16.801
+          "date": "2025-12-16",
+          "change": -4.0
         }
       },
       "errors": [],
@@ -46,28 +46,28 @@
       "unit": "%",
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json",
-      "date": "2026-12-14",
-      "value": 4.14,
+      "date": "2026-12-15",
+      "value": 4.2,
       "trends": {
         "직전": {
-          "date": "2026-12-11",
-          "change": 0.01
+          "date": "2026-12-14",
+          "change": 0.06
         },
         "5거래일": {
-          "date": "2026-12-07",
-          "change": 0.23
+          "date": "2026-12-08",
+          "change": 0.29
         },
         "4주": {
-          "date": "2026-11-16",
-          "change": 0.21
+          "date": "2026-11-17",
+          "change": 0.28
         },
         "3개월": {
-          "date": "2026-09-14",
-          "change": 0.52
+          "date": "2026-09-15",
+          "change": 0.56
         },
         "1년": {
-          "date": "2025-12-12",
-          "change": 0.47
+          "date": "2025-12-15",
+          "change": 0.45
         }
       },
       "errors": [],
