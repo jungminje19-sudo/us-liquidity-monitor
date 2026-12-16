@@ -1,6 +1,6 @@
 # 미국 유동성 일일 보고서
 
-수집 시각(KST) 2026-12-16T08:43:59+09:00
+수집 시각(KST) 2026-12-16T18:18:45+09:00
 
 **종합 위험도 판정 보류 · 검증 4/8**
 
@@ -20,7 +20,7 @@
 | SOFR − IORB | 조회 실패 | — | — | — | — | — | — | — |
 | ↳ 이전 보관값 (재검증 안 됨) | 참고 | 2026-12-10 | 0.000 bp | — | — | — | — | — |
 | 하이일드 신용 스프레드 | 조회 실패 | — | 출처에서 확인 | — | — | — | — | — |
-| Cboe VIX | 확인 | 2026-12-14 | 24.610 포인트 | +1.360 (2026-12-11) | +1.350 (2026-12-07) | +1.700 (2026-11-16) | +7.510 (2026-09-14) | +8.870 (2025-12-12) |
+| Cboe VIX | 확인 | 2026-12-15 | 25.400 포인트 | +0.790 (2026-12-14) | +3.570 (2026-12-08) | -0.060 (2026-11-17) | +8.200 (2026-09-15) | +8.900 (2025-12-15) |
 
 ## 최근 반복 신호 포함 위험 신호
 
@@ -32,12 +32,12 @@
 
 ## 공식 출처
 
-- 상설 레포 사용액 · [공식 데이터 1](https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-10&endDate=2026-12-15&operationTypes=Repo)
+- 상설 레포 사용액 · [공식 데이터 1](https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-11&endDate=2026-12-16&operationTypes=Repo)
 - SOFR · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json)
-- 은행 지급준비금 · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-10)
+- 은행 지급준비금 · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-11)
 - ON RRP · [공식 데이터 1](https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/400.json)
-- 재무부 일반계정 (TGA) · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-10)
-- SOFR − IORB · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json) / [공식 데이터 2](https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-10)
+- 재무부 일반계정 (TGA) · [공식 데이터 1](https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-11)
+- SOFR − IORB · [공식 데이터 1](https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json) / [공식 데이터 2](https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-11)
 - 하이일드 신용 스프레드 · [공식 데이터 1](https://fred.stlouisfed.org/series/BAMLH0A0HYM2)
 - Cboe VIX · [공식 데이터 1](https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv)
 
