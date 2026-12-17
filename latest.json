@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-16T23:47:49+09:00",
+  "updated_kst": "2026-12-17T10:33:43+09:00",
   "risk": null,
   "risk_recent": null,
   "risk_current": null,
@@ -12,27 +12,27 @@
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-11&endDate=2026-12-16&operationTypes=Repo",
       "date": "2026-12-16",
-      "value": 0.0,
+      "value": 0.001,
       "trends": {
         "직전": {
           "date": "2026-12-15",
-          "change": 0.0
+          "change": 0.001
         },
         "5거래일": {
           "date": "2026-12-09",
-          "change": -0.009
+          "change": -0.008
         },
         "4주": {
           "date": "2026-11-18",
-          "change": 0.0
+          "change": 0.001
         },
         "3개월": {
           "date": "2026-09-16",
-          "change": -0.254
+          "change": -0.253
         },
         "1년": {
           "date": "2025-12-16",
-          "change": -4.0
+          "change": -3.999
         }
       },
       "errors": [],
@@ -124,28 +124,28 @@
       "unit": "십억 달러",
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/400.json",
-      "date": "2026-12-15",
-      "value": 0.332,
+      "date": "2026-12-16",
+      "value": 9.871,
       "trends": {
         "직전": {
-          "date": "2026-12-14",
-          "change": 0.003
+          "date": "2026-12-15",
+          "change": 9.539
         },
         "5거래일": {
-          "date": "2026-12-08",
-          "change": -0.149
+          "date": "2026-12-09",
+          "change": 9.59
         },
         "4주": {
-          "date": "2026-11-17",
-          "change": -0.019
+          "date": "2026-11-18",
+          "change": 9.54
         },
         "3개월": {
-          "date": "2026-09-15",
-          "change": -0.368
+          "date": "2026-09-16",
+          "change": 4.496
         },
         "1년": {
-          "date": "2025-12-15",
-          "change": -2.269
+          "date": "2025-12-16",
+          "change": 8.317
         }
       },
       "errors": [
