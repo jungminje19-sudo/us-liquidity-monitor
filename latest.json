@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-23T19:46:42+09:00",
+  "updated_kst": "2026-12-24T09:41:34+09:00",
   "risk": null,
   "risk_recent": null,
   "risk_current": null,
@@ -11,28 +11,28 @@
       "unit": "십억 달러",
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-18&endDate=2026-12-23&operationTypes=Repo",
-      "date": "2026-12-22",
-      "value": 0.002,
+      "date": "2026-12-23",
+      "value": 0.001,
       "trends": {
         "직전": {
-          "date": "2026-12-21",
-          "change": 0.0
-        },
-        "5거래일": {
-          "date": "2026-12-15",
-          "change": 0.002
-        },
-        "4주": {
-          "date": "2026-11-24",
-          "change": 0.0
-        },
-        "3개월": {
-          "date": "2026-09-22",
+          "date": "2026-12-22",
           "change": -0.001
         },
+        "5거래일": {
+          "date": "2026-12-16",
+          "change": 0.0
+        },
+        "4주": {
+          "date": "2026-11-25",
+          "change": 0.001
+        },
+        "3개월": {
+          "date": "2026-09-23",
+          "change": 0.0
+        },
         "1년": {
-          "date": "2025-12-22",
-          "change": 0.002
+          "date": "2025-12-23",
+          "change": -0.005
         }
       },
       "errors": [],
@@ -46,28 +46,28 @@
       "unit": "%",
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json",
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "value": 4.17,
       "trends": {
         "직전": {
-          "date": "2026-12-18",
-          "change": -0.01
+          "date": "2026-12-21",
+          "change": 0.0
         },
         "5거래일": {
-          "date": "2026-12-14",
-          "change": 0.03
+          "date": "2026-12-15",
+          "change": -0.03
         },
         "4주": {
-          "date": "2026-11-23",
-          "change": 0.25
+          "date": "2026-11-24",
+          "change": 0.23
         },
         "3개월": {
-          "date": "2026-09-21",
-          "change": 0.32
+          "date": "2026-09-22",
+          "change": 0.3
         },
         "1년": {
-          "date": "2025-12-19",
-          "change": 0.51
+          "date": "2025-12-22",
+          "change": 0.49
         }
       },
       "errors": [],
@@ -124,28 +124,28 @@
       "unit": "십억 달러",
       "status": "확인",
       "source": "https://markets.newyorkfed.org/api/rp/reverserepo/all/results/last/400.json",
-      "date": "2026-12-22",
-      "value": 0.262,
+      "date": "2026-12-23",
+      "value": 1.415,
       "trends": {
         "직전": {
-          "date": "2026-12-21",
-          "change": -0.034
+          "date": "2026-12-22",
+          "change": 1.153
         },
         "5거래일": {
-          "date": "2026-12-15",
-          "change": -0.07
+          "date": "2026-12-16",
+          "change": -8.456
         },
         "4주": {
-          "date": "2026-11-24",
-          "change": -0.039
+          "date": "2026-11-25",
+          "change": 1.115
         },
         "3개월": {
-          "date": "2026-09-22",
-          "change": -0.191
+          "date": "2026-09-23",
+          "change": 0.954
         },
         "1년": {
-          "date": "2025-12-22",
-          "change": -1.261
+          "date": "2025-12-23",
+          "change": -4.478
         }
       },
       "errors": [
