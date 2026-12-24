@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-24T11:55:04+09:00",
+  "updated_kst": "2026-12-24T16:28:34+09:00",
   "risk": null,
   "risk_recent": null,
   "risk_current": null,
@@ -10,7 +10,7 @@
       "name": "상설 레포 사용액",
       "unit": "십억 달러",
       "status": "확인",
-      "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-18&endDate=2026-12-23&operationTypes=Repo",
+      "source": "https://markets.newyorkfed.org/api/rp/results/search.json?startDate=2025-11-19&endDate=2026-12-24&operationTypes=Repo",
       "date": "2026-12-23",
       "value": 0.001,
       "trends": {
@@ -80,14 +80,14 @@
       "name": "은행 지급준비금",
       "unit": "십억 달러",
       "status": "조회 실패",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-18",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-19",
       "date": null,
       "value": null,
       "trends": {},
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-18 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WRESBAL&cosd=2025-11-19 · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WRESBAL.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WRESBAL.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WRESBAL.txt · TimeoutError: The read operation timed out"
@@ -149,9 +149,9 @@
         }
       },
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-18 · TimeoutError: The read operation timed out"
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=RRPONTSYD&cosd=2025-11-19 · TimeoutError: The read operation timed out"
       ],
       "restricted": false,
       "signal": null,
@@ -162,14 +162,14 @@
       "name": "재무부 일반계정 (TGA)",
       "unit": "십억 달러",
       "status": "조회 실패",
-      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-18",
+      "source": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-19",
       "date": null,
       "value": null,
       "trends": {},
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-18 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WTREGEN&cosd=2025-11-19 · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WTREGEN.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WTREGEN.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/WTREGEN.txt · TimeoutError: The read operation timed out"
@@ -205,14 +205,14 @@
       "name": "SOFR − IORB",
       "unit": "bp",
       "status": "조회 실패",
-      "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-18",
+      "source": "https://markets.newyorkfed.org/api/rates/secured/sofr/last/400.json | https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-19",
       "date": null,
       "value": null,
       "trends": {},
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-18 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=IORB&cosd=2025-11-19 · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/IORB.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/IORB.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/IORB.txt · TimeoutError: The read operation timed out"
@@ -257,9 +257,9 @@
       "value": null,
       "trends": {},
       "errors": [
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-18 · TimeoutError: The read operation timed out",
-        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-18 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-19 · TimeoutError: The read operation timed out",
+        "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2025-11-19 · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/BAMLH0A0HYM2.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/BAMLH0A0HYM2.txt · TimeoutError: The read operation timed out",
         "https://fred.stlouisfed.org/data/BAMLH0A0HYM2.txt · TimeoutError: The read operation timed out"
