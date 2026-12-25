@@ -1,5 +1,5 @@
 {
-  "updated_kst": "2026-12-25T10:29:09+09:00",
+  "updated_kst": "2026-12-25T11:32:22+09:00",
   "risk": null,
   "risk_recent": null,
   "risk_current": null,
@@ -274,28 +274,28 @@
       "unit": "포인트",
       "status": "확인",
       "source": "https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
-      "date": "2026-12-23",
-      "value": 15.68,
+      "date": "2026-12-24",
+      "value": 14.82,
       "trends": {
         "직전": {
-          "date": "2026-12-22",
-          "change": -1.67
+          "date": "2026-12-23",
+          "change": -0.86
         },
         "5거래일": {
-          "date": "2026-12-16",
-          "change": -8.09
+          "date": "2026-12-17",
+          "change": -5.56
         },
         "4주": {
-          "date": "2026-11-25",
-          "change": -12.61
+          "date": "2026-11-26",
+          "change": -11.98
         },
         "3개월": {
-          "date": "2026-09-23",
-          "change": 0.5
+          "date": "2026-09-24",
+          "change": -0.85
         },
         "1년": {
-          "date": "2025-12-23",
-          "change": 1.68
+          "date": "2025-12-24",
+          "change": 1.35
         }
       },
       "errors": [],
